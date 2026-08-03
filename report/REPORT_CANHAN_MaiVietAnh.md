@@ -56,7 +56,7 @@
 > Tôi sử dụng biểu thức chính quy Lookbehind `r"(?<=[.!?])\s+|(?<=\.)\n+"` để tách câu theo các dấu câu kết thúc (`. `, `! `, `? `, `.\n`) mà vẫn giữ nguyên cấu trúc câu ban đầu. Hàm xử lý loại bỏ câu rỗng và khoảng trắng thừa, sau đó nhóm từng cụm tối đa `max_sentences_per_chunk` câu liên tiếp lại thành một chunk bằng dấu cách (`" "`).
 
 **`RecursiveChunker.chunk` / `_split`** — hướng tiếp cận:
-> Thuật toán hoạt động theo nguyên tắc thử nghiệm các dấu phân cách theo thứ tự ưu tiên giảm dần (`["\n\n", "\n", ". ", " ", ""]`). Base case là khi độ dài văn bản $\le \text{chunk\_size}$ thì trả về văn bản đó. Khi gặp đoạn văn quá lớn, thuật toán hạ cấp tách bằng dấu phân cách hiện tại; nếu mảnh con nào vẫn vượt kích thước, hàm gọi đệ quy `_split` với danh sách dấu phân cách tiếp theo và gom các mảnh nhỏ lại vừa đúng `chunk\_size`.
+> Thuật toán hoạt động theo nguyên tắc thử nghiệm các dấu phân cách theo thứ tự ưu tiên giảm dần từ Heading/Section đến câu văn (`["\n\n# ", "\n\n## ", "\n\n### ", "\n\n", "\n", ". ", " ", ""]`). Base case là khi độ dài văn bản $\le \text{chunk\_size}$ thì trả về văn bản đó. Khi gặp đoạn văn quá lớn, thuật toán hạ cấp tách bằng dấu phân cách hiện tại (tách theo Heading `#` hoặc `##` trước); nếu mảnh con nào vẫn vượt kích thước, hàm gọi đệ quy `_split` với danh sách dấu phân cách tiếp theo và gom các mảnh nhỏ lại vừa đúng `chunk\_size`.
 
 ### Lớp EmbeddingStore
 

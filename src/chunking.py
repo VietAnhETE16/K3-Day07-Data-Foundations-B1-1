@@ -77,10 +77,10 @@ class RecursiveChunker:
     Recursively split text using separators in priority order.
 
     Default separator priority:
-        ["\n\n", "\n", ". ", " ", ""]
+        ["\n\n# ", "\n\n## ", "\n\n### ", "\n\n", "\n", ". ", " ", ""]
     """
 
-    DEFAULT_SEPARATORS = ["\n\n", "\n", ". ", " ", ""]
+    DEFAULT_SEPARATORS = ["\n\n# ", "\n\n## ", "\n\n### ", "\n\n", "\n", ". ", " ", ""]
 
     def __init__(self, separators: list[str] | None = None, chunk_size: int = 500) -> None:
         self.separators = self.DEFAULT_SEPARATORS if separators is None else list(separators)
