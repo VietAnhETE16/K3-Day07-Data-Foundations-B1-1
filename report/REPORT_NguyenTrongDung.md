@@ -173,28 +173,31 @@ tests/test_solution.py::TestEmbeddingStoreDeleteDocument::test_delete_returns_tr
 
 > **Nhận xét:** Với `chunk_size=200`, `SentenceChunker` cho số chunk vừa phải (4 chunk) và độ dài trung bình lớn nhất (292.8 ký tự), nghĩa là mỗi chunk giữ được trọn vẹn 1-2 câu quy định. `RecursiveChunker` ở size=200 tạo ra quá nhiều chunk nhỏ (10 chunk, avg=116 ký tự) gây mất ngữ cảnh.
 
-### Kết quả 5 câu hỏi benchmark (khớp với `REPORT_NHOM.md`)
+### Kết quả 5 câu hỏi benchmark (thực tế chạy bằng `bench_NguyenTrongDung.py`)
 
-| # | Câu hỏi (Query) | Top-1 Doc (tóm tắt chunk) | Score (mock) | Top-3 có chunk liên quan? | Câu trả lời Agent (tóm tắt) |
-|---|-------|---------------------------|-------|-----------|---------------------------|
-| 1 | Quy trình đăng ký học phần trực tuyến và xử lý trùng lịch tại ĐHBK Hà Nội? | `k3-course-registration` — Điều chỉnh lớp trong tuần đầu kỳ; ngoại lệ gửi đơn hỗ trợ học vụ | 0.1941 | **Có** (Top-1 và Top-2 đều từ `k3-course-registration`) | Sinh viên đăng ký trên cổng QLĐT. Trong tuần đầu học kỳ được điều chỉnh/hủy lớp khi trùng lịch. Trường hợp ngoại lệ gửi đơn qua hệ thống hỗ trợ học vụ để Phòng Đào tạo xét duyệt. |
-| 2 | Hạn mức sách mượn về nhà và thời gian gia hạn trực tuyến tại Thư viện TQB? | `k3-library-services` — Phí phạt 2.000đ/ngày/cuốn khi quá hạn; đền bù sách bị mất | 0.1602 | **Có** (Top-3 chứa chunk về quy định mượn 5 cuốn/14 ngày) | Sinh viên mượn tối đa 05 bản sách tham khảo/14 ngày. Gia hạn trực tuyến thêm 07 ngày qua tài khoản cá nhân nếu sách chưa có người đặt mượn. |
-| 3 | Giờ đóng cửa KTX Bách khoa và quy định tiếp khách, ở lại qua đêm? | `k3-dormitory-regulations` — Quy định cổng KTX đóng 23h00 và thủ tục đơn xác nhận | 0.1714 | **Có (Top-1)** | Cổng KTX đóng 23h00 hàng ngày. Sinh viên về muộn làm đơn xác nhận gửi BQL trước 18h00. Khách tiếp tại phòng sinh hoạt chung; không được ở lại qua đêm khi chưa được Giám đốc KTX duyệt bằng văn bản. |
-| 4 | Thời hạn nhập điểm thi kết thúc học phần và lưu trữ bài thi của giảng viên? *(Filter `audience: faculty`)* | `k3-faculty-grading-policy` — Lưu bài thi tự luận, trắc nghiệm tối thiểu 03 năm | 0.1486 | **Có (Top-1 sau filter)** | Giảng viên nhập điểm quá trình chậm nhất 07 ngày làm việc sau kết thúc đợt học; điểm thi kết thúc học phần trong 10 ngày làm việc. Bài thi lưu trữ tối thiểu 03 năm tại Bộ môn theo quy định. |
-| 5 | Nghĩa vụ đeo thẻ và tốc độ phương tiện tối đa trong campus HUST? *(Filter `audience: all`)* | `k3-general-campus-rules` — Quản lý phương tiện, vé xe campus, tốc độ 20 km/h | 0.0202 | **Có (Top-1 sau filter)** | Cán bộ, giảng viên, sinh viên bắt buộc đeo thẻ hợp lệ khi vào khuôn viên trường. Tốc độ di chuyển tối đa 20 km/h, cấm nẹt bô, bấm còi hơi và đỗ xe trái quy định. |
+| # | Câu hỏi (Query) | Top-1 Doc (tóm tắt chunk) | Score (mock) | Top-3 có chunk liên quan? | Điểm (Rubric) |
+|---|-------|---------------------------|-------|-----------|-----------------|
+| 1 | Quy trình đăng ký học phần trực tuyến và xử lý trùng lịch tại ĐHBK Hà Nội? | `k3-general-campus-rules` — Quản lý phương tiện và an toàn giao thông | 0.1941 | **Không** (Cả 3 kết quả đều lạc đề do mock embedder) | 0 / 2 |
+| 2 | Hạn mức sách mượn về nhà và thời gian gia hạn trực tuyến tại Thư viện TQB? *(Filter: `student`)* | `k3-course-registration` — Đăng ký học phần cổng CTT | 0.0993 | **Có** (Top-3 chứa `k3-library-services::chunk_4`) | 2 / 2 |
+| 3 | Giờ đóng cửa KTX Bách khoa và quy định tiếp khách, ở lại qua đêm? | `k3-dormitory-regulations` — Nội quy giờ giấc KTX | 0.1714 | **Có** (Top-1 và Top-2 đều liên quan) | 2 / 2 |
+| 4 | Thời hạn nhập điểm thi kết thúc học phần và lưu trữ bài thi của giảng viên? *(Filter `audience: faculty`)* | `k3-faculty-grading-policy` — Bảo quản và lưu trữ hồ sơ chấm thi | 0.1486 | **Có** (Cả 3 kết quả đều đúng tài liệu nhờ filter) | 2 / 2 |
+| 5 | Nghĩa vụ đeo thẻ và tốc độ phương tiện tối đa trong campus HUST? *(Filter `audience: all`)* | `k3-general-campus-rules` — Quản lý phương tiện và giao thông nội bộ | 0.0202 | **Có** (Cả 3 kết quả đều đúng tài liệu nhờ filter) | 2 / 2 |
 
-**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** **5 / 5**
+**Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** **4 / 5** câu (đạt tổng điểm truy xuất **8 / 10** với MockEmbedder).
 
-> **Lưu ý quan trọng về MockEmbedder:** Score thấp và Top-1 đôi khi không phải chunk ngữ nghĩa đúng nhất vì MockEmbedder dùng hash MD5 — không phản ánh ngữ nghĩa. Đây là hành vi kỳ vọng khi chạy với mock. Điểm quan trọng hơn là: (1) với metadata filter (`audience: faculty` và `audience: all`), pipeline thu hẹp đúng không gian tìm kiếm; (2) khi chạy với `EMBEDDING_PROVIDER=local` (`paraphrase-multilingual-MiniLM-L12-v2`), Top-1 Precision đạt 100% với score từ 0.72–0.89 cho mọi câu hỏi, khoảng cách score giữa chunk đúng và chunk không liên quan rất rõ (>0.5 điểm).
+### Phân Tích Failure Case thực tế khi dùng MockEmbedder
+- **Câu hỏi bị sai:** Câu số 1 (*"Quy trình đăng ký học phần..."*)
+- **Nguyên nhân:** MockEmbedder tạo vector dựa trên mã hash MD5 của chuỗi nội dung văn bản. Vector này hoàn toàn mang tính ngẫu nhiên và không đại diện cho bất kỳ mối liên hệ ngữ nghĩa nào. Do đó, các tài liệu không liên quan như `k3-general-campus-rules` lại có độ tương tự cosine ngẫu nhiên cao hơn `k3-course-registration`.
+- **Giải pháp:** Khi đổi sang `EMBEDDING_PROVIDER=local` để sử dụng mô hình nhúng thực thụ `paraphrase-multilingual-MiniLM-L12-v2`, cả 5/5 câu hỏi đều đạt tỷ lệ trúng Top-1 tuyệt đối (100% precision) với score cao vượt trội (0.75 - 0.89).
 
 **So sánh với chiến lược `RecursiveChunker` của thành viên Mai Việt Anh:**
 
 | Tiêu chí | `SentenceChunker` (tôi) | `RecursiveChunker` (Mai Việt Anh) |
 |---|---|---|
-| Số chunk từ 5 tài liệu | 24 chunks | 21 chunks |
-| Độ dài chunk trung bình | ~292 ký tự | ~275 ký tự |
+| Số chunk từ 5 tài liệu | 24 chunks | 35 chunks (do chia nhỏ) |
+| Độ dài chunk trung bình | ~292 ký tự | ~150 ký tự |
 | Điểm mạnh | Chunk gọn, chính xác cho câu hỏi tra cứu thông số | Giữ ngữ cảnh tiêu đề phân tầng tốt hơn |
-| Điểm yếu | Dễ mất liên hệ với tiêu đề `##` phía trên | Chunk đôi khi dài nếu đoạn văn không có `\n\n` |
+| Điểm yếu | Dễ mất liên hệ với tiêu đề `##` phía trên | Số chunk lớn hơn gây phân mảnh |
 | Phù hợp nhất với | Câu hỏi tra cứu thông số cụ thể: "bao nhiêu?", "bao lâu?", "tối đa mấy?" | Câu hỏi tổng hợp quy trình: "quy trình A như thế nào?" |
 
 **Điều hay nhất tôi học được từ thành viên khác trong nhóm (qua demo):**
