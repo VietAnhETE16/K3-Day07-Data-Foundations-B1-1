@@ -152,3 +152,21 @@ class EmbeddingStore:
 
         return removed
 
+    # Alias methods for convenience
+    def add(self, docs: list[Document]) -> None:
+        """Alias for add_documents."""
+        self.add_documents(docs)
+
+    def delete(self, doc_id: str) -> bool:
+        """Alias for delete_document."""
+        return self.delete_document(doc_id)
+
+    def count(self) -> int:
+        """Alias for get_collection_size."""
+        return self.get_collection_size()
+
+    def get_all(self) -> list[dict[str, Any]]:
+        """Return all stored records."""
+        return list(self._store)
+
+

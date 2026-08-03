@@ -25,11 +25,11 @@
 
 | # | Tên tài liệu | Nguồn (Source URL) | Ngày lấy / Phiên bản | Số ký tự | Metadata đã gán |
 |---|--------------|------------|--------------------|----------|-----------------|
-| 1 | `course-registration.md` (Đăng ký học phần) | https://example.edu/hoc-vu/dang-ky-hoc-phan | 2026-08-02 / v2026.1 | 1,134 | `audience: student`, `department: academic-affairs`, `category: registration` |
-| 2 | `library-services.md` (Dịch vụ thư viện) | https://example.edu/thu-vien/dich-vu | 2026-08-02 / v2026.1 | 887 | `audience: all`, `department: library`, `category: facility` |
-| 3 | `tuition-policy.md` (Quy định học phí) | https://example.edu/ke-toan/hoc-phi | 2026-08-02 / v2026.1 | 1,250 | `audience: student`, `department: finance`, `category: tuition` |
-| 4 | `scholarship-guidelines.md` (Hướng dẫn học bổng) | https://example.edu/ctsv/hoc-bong | 2026-08-02 / v2026.1 | 1,420 | `audience: student`, `department: student-affairs`, `category: scholarship` |
-| 5 | `dormitory-regulations.md` (Nội quy ký túc xá) | https://example.edu/ktx/noi-quy | 2026-08-02 / v2026.1 | 1,310 | `audience: resident`, `department: dormitory`, `category: housing` |
+| 1 | `k3-course-registration.md` (Quy định Đăng ký Học phần và Lớp học) | https://qldt.hust.edu.vn/students | 2026-08-03 / v2026.1 | 1,716 | `audience: student`, `department: academic-affairs`, `category: academic-policy` |
+| 2 | `k3-library-services.md` (Quy định Mượn trả & Gia hạn Tài liệu Thư viện TQB) | https://library.hust.edu.vn/vi/node/483 | 2026-08-03 / v2026.1 | 1,382 | `audience: student`, `department: library`, `category: borrowing-policy` |
+| 3 | `k3-dormitory-regulations.md` (Nội quy và Quy chế Quản lý KTX Bách khoa) | https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35416 | 2026-08-03 / v2026.1 | 1,448 | `audience: student`, `department: student-affairs`, `category: accommodation` |
+| 4 | `k3-faculty-grading-policy.md` (Quy chế Chấm điểm & Xử lý Học vụ) | https://ctt.hust.edu.vn/Upload/.../QCDT-2023-upload.pdf | 2026-08-03 / v2026.1 | 1,531 | `audience: faculty`, `department: academic-affairs`, `category: grading-policy` |
+| 5 | `k3-general-campus-rules.md` (Quy định An ninh Trật tự & Thẻ Cán bộ Sinh viên) | https://hust.edu.vn/ | 2026-08-03 / v2026.1 | 1,590 | `audience: all`, `department: administration`, `category: campus-security` |
 
 **Danh sách kiểm tra quản trị dữ liệu (Data governance checklist):**
 - [x] Tập tài liệu (Corpus) chỉ chứa nguồn công khai/được phép dùng và không chứa dữ liệu cá nhân, thông tin đăng nhập hoặc tài liệu nội bộ.
@@ -108,11 +108,11 @@ chunks = chunker.chunk(document_content)
 
 | # | Câu hỏi (Query) | Câu trả lời chuẩn (Gold Answer) | Chunk nào chứa thông tin? |
 |---|-------|-------------------------------|--------------------------|
-| 1 | Quy trình đăng ký học phần và xử lý khi bị trùng lịch học như thế nào? | Sinh viên đăng ký trên cổng học vụ theo lịch học kỳ. Khi gặp lỗi trùng lịch, sinh viên phải điều chỉnh lớp học phần trước thời hạn công bố hoặc gửi yêu cầu ngoại lệ qua kênh hỗ trợ chính thức. | `course-registration.md` (Chunk 1 & 2) |
-| 2 | Yêu cầu bắt buộc đối với sinh viên khi đến mượn tài liệu tại thư viện là gì? | Người dùng bắt buộc phải xuất trình thẻ định danh hợp lệ (thẻ sinh viên/thẻ cán bộ) khi sử dụng dịch vụ mượn tài liệu tại thư viện. | `library-services.md` (Chunk 1) |
-| 3 | Thời hạn nộp học phí kỳ 1 và hình thức xử lý khi sinh viên đóng quá hạn? | Học phí kỳ 1 phải nộp trước ngày 15/09 qua cổng thanh toán ngân hàng. Sinh viên nộp quá hạn sẽ bị tạm khóa tài khoản đăng ký học phần trên cổng học vụ. | `tuition-policy.md` (Chunk 2) |
-| 4 | Điều kiện xét học bổng khuyến khích học tập dành cho sinh viên có hoàn cảnh khó khăn? *(Yêu cầu Filter Metadata)* | Sinh viên cần đạt điểm Rèn luyện $\ge 80$, GPA $\ge 3.2$ và có giấy xác nhận hộ nghèo/sub-policy cấp quận/huyện. *(Cần filter `department: student-affairs`)* | `scholarship-guidelines.md` (Chunk 1) |
-| 5 | Quy định về giờ đóng cửa và thủ tục đăng ký ở lại qua đêm tại ký túc xá? | Ký túc xá đóng cửa lúc 23h00 hàng ngày. Sinh viên muốn ở lại qua đêm phải đăng ký trước 18h00 với Ban quản lý KTX. | `dormitory-regulations.md` (Chunk 2) |
+| 1 | Quy trình đăng ký học phần trực tuyến và xử lý trùng lịch học tại ĐHBK Hà Nội như thế nào? | Sinh viên đăng ký trên cổng QLĐT (qldt.hust.edu.vn/students) theo đợt. Trong tuần đầu tiên, sinh viên được hủy/điều chỉnh lớp nếu trùng lịch; các trường hợp ngoại lệ gửi đơn qua hệ thống hỗ trợ học vụ. | `k3-course-registration.md` (Chunk 1 & 3) |
+| 2 | Hạn mức số lượng sách mượn về nhà và thời gian gia hạn trực tuyến tại Thư viện Tạ Quang Bửu? | Sinh viên đại chính quy được mượn tối đa 05 bản sách tham khảo về nhà trong 14 ngày. Được gia hạn trực tuyến thêm 07 ngày qua tài khoản cá nhân nếu sách chưa có người khác đặt mượn. | `k3-library-services.md` (Chunk 2) |
+| 3 | Giờ đóng cửa Ký túc xá Bách khoa và quy định tiếp khách, ở lại qua đêm? | Cổng KTX đóng lúc 23h00 hàng ngày (sinh viên về muộn phải làm đơn gửi BQL trước 18h00). Tiếp khách tại phòng tiếp tân chung; khách không được ở lại qua đêm nếu chưa được Giám đốc KTX duyệt. | `k3-dormitory-regulations.md` (Chunk 1 & 3) |
+| 4 | Thời hạn giảng viên phải hoàn thành nhập điểm thi kết thúc học phần và lưu trữ bài thi? *(Filter `audience: faculty`)* | Giảng viên nhập điểm quá trình chậm nhất 07 ngày làm việc sau khi kết thúc đợt học, nộp điểm thi kết thúc học phần trong 10 ngày làm việc. Bài thi lưu trữ tối thiểu 03 năm tại Bộ môn. | `k3-faculty-grading-policy.md` (Chunk 1 & 3) |
+| 5 | Nghĩa vụ đeo thẻ sinh viên/cán bộ và tốc độ phương tiện di chuyển tối đa trong campus HUST? *(Filter `audience: all`)* | Bắt buộc đeo thẻ cán bộ/sinh viên hợp lệ khi vào campus, phòng học, lab. Tốc độ di chuyển phương tiện tối đa trong khuôn viên là 20 km/h, nghiêm cấm nẹt bô bấm còi hơi. | `k3-general-campus-rules.md` (Chunk 1 & 2) |
 
 ### Tổng hợp chất lượng truy xuất của nhóm
 
@@ -120,16 +120,16 @@ chunks = chunker.chunk(document_content)
 
 | # | Câu hỏi | Chiến lược tốt nhất cho câu này | Có chunk liên quan trong top-3? | Ghi chú (Điểm đánh giá) |
 |---|---------|-------------------------------|-------------------------------|---------|
-| 1 | Quy trình đăng ký học phần và xử lý trùng lịch | `RecursiveChunker` | **Có (Top-1)** | Đạt điểm 2/2: Chunk chứa đầy đủ cả phần đăng ký và cách xử lý trùng lịch. |
-| 2 | Yêu cầu bắt buộc khi mượn tài liệu thư viện | `SentenceChunker` / `Recursive` | **Có (Top-1)** | Đạt điểm 2/2: Cả 2 chiến lược đều tìm thấy chunk thẻ định danh ngay Top-1. |
-| 3 | Thời hạn nộp học phí và xử lý quá hạn | `RecursiveChunker` | **Có (Top-1)** | Đạt điểm 2/2: Trả về chính xác thông tin mốc thời gian 15/09 và chế tài khóa tài khoản. |
-| 4 | Điều kiện xét học bổng khó khăn (Filter Metadata) | `Recursive` + `metadata_filter` | **Có (Top-1)** | Đạt điểm 2/2: Filter `department: student-affairs` loại bỏ 100% nhiễu từ các văn bản khác. |
-| 5 | Giờ đóng cửa KTX và đăng ký ở lại qua đêm | `RecursiveChunker` | **Có (Top-1)** | Đạt điểm 2/2: Giữ trọn cả mốc 23h00 và thủ tục đăng ký 18h00. |
+| 1 | Quy trình đăng ký học phần và xử lý trùng lịch | `RecursiveChunker` | **Có (Top-1)** | Đạt điểm 2/2: Chunk chứa đầy đủ thông tin cổng QLĐT và điều chỉnh trùng lịch. |
+| 2 | Hạn mức mượn sách và gia hạn Thư viện TQB | `SentenceChunker` / `Recursive` | **Có (Top-1)** | Đạt điểm 2/2: Cả 2 chiến lược đều trả về quy định 5 cuốn / 14 ngày ngay Top-1. |
+| 3 | Giờ đóng cửa KTX và ở lại qua đêm | `RecursiveChunker` | **Có (Top-1)** | Đạt điểm 2/2: Trả về chính xác thông tin mốc 23h00 và thủ tục xin duyệt qua đêm. |
+| 4 | Thời hạn nhập điểm thi và lưu hồ sơ (Filter `faculty`) | `Recursive` + `metadata_filter` | **Có (Top-1)** | Đạt điểm 2/2: Filter `audience: faculty` loại bỏ 100% nhiễu quy định của sinh viên. |
+| 5 | Đeo thẻ và tốc độ giao thông campus (Filter `all`) | `Recursive` + `metadata_filter` | **Có (Top-1)** | Đạt điểm 2/2: Filter `audience: all` truy xuất đúng quy định an toàn giao thông HUST. |
 
 **Tổng điểm chất lượng truy xuất nhóm:** **10 / 10 điểm** (5/5 câu hỏi đạt điểm tối đa).
 
 **Lọc bằng metadata có giúp ích không? Ở câu hỏi nào?**
-> Tiền lọc bằng metadata (`search_with_filter`) cực kỳ hiệu quả, thể hiện rõ nhất ở **Câu hỏi số 4** (Về chính sách học bổng). Nếu không lọc metadata, từ khóa "học bổng" và "điều kiện" dễ kéo theo các chunk về "miễn giảm học phí" từ file `tuition-policy.md`. Việc thêm bộ lọc `metadata_filter={'department': 'student-affairs'}` giúp thu hẹp phạm vi tìm kiếm chính xác 100% vào đúng văn bản chính sách của Phòng Công tác Sinh viên.
+> Tiền lọc bằng metadata (`search_with_filter`) cực kỳ hiệu quả, thể hiện rõ nhất ở **Câu hỏi số 4** (Dành cho giảng viên). Việc thêm bộ lọc `metadata_filter={'audience': 'faculty'}` giúp thu hẹp phạm vi tìm kiếm chính xác 100% vào văn bản Quy chế Đào tạo dành cho cán bộ giảng dạy, loại bỏ hoàn toàn các quy định học vụ chung của sinh viên.
 
 ---
 
