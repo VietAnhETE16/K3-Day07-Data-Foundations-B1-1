@@ -1,3 +1,6 @@
-doc_id,file_path,title,source_url,retrieved_at,document_version,license_or_permission
-k3-course-registration,data/k3_university/course-registration.md,Đăng ký học phần,https://example.edu/hoc-vu/dang-ky-hoc-phan,2026-08-02,2026.1,example-template-replace-me
-k3-library-services,data/k3_university/library-services.md,Dịch vụ thư viện,https://example.edu/thu-vien/dich-vu,2026-08-02,2026.1,example-template-replace-me
+doc_id,title,source_url,retrieved_at,document_version,audience,department,category
+k3-course-registration,Quy định Đăng ký Học phần và Đăng ký Lớp học ĐHBK Hà Nội,https://qldt.hust.edu.vn/students,2026-08-03,2026.1,student,academic-affairs,academic-policy
+k3-library-services,Quy định Mượn trả và Gia hạn Tài liệu Thư viện Tạ Quang Bửu,https://library.hust.edu.vn/vi/node/483,2026-08-03,2026.1,student,library,borrowing-policy
+k3-dormitory-regulations,Nội quy và Quy chế Quản lý Ký túc xá Bách khoa,https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=35416,2026-08-03,2026.1,student,student-affairs,accommodation
+k3-faculty-grading-policy,Quy chế Đào tạo Đại học về Chấm điểm và Xử lý Học vụ,https://ctt.hust.edu.vn/Upload/Nguyen%20Quoc%20Dat/files/DTDH_QDQC/Hoctap/QCDT-2023-upload.pdf,2026-08-03,2026.1,faculty,academic-affairs,grading-policy
+k3-general-campus-rules,Quy định An ninh Trật tự và Sử dụng Thẻ Cán bộ Sinh viên,https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=40325,2026-08-03,2026.1,all,administration,campus-security

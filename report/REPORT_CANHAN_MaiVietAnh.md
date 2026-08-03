@@ -154,11 +154,11 @@ Chạy **5 câu hỏi đánh giá của nhóm** trên mã nguồn cá nhân củ
 
 | # | Câu hỏi (Query) | Top-1 Chunk truy xuất được (tóm tắt) | Điểm Score | Có liên quan không? (Relevant) | Câu trả lời của Agent (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Quy trình đăng ký học phần được thực hiện như thế nào? | Sinh viên đăng ký học phần trong cổng học vụ theo lịch của từng học kỳ... | 0.842 | Có | Sinh viên thực hiện đăng ký trên cổng học vụ theo lịch của học kỳ và cần kiểm tra điều kiện tiên quyết. |
-| 2 | Khi bị trùng lịch học phần thì sinh viên cần làm gì? | Khi gặp lỗi trùng lịch, sinh viên điều chỉnh lớp học phần trước thời hạn công bố... | 0.895 | Có | Sinh viên cần điều chỉnh lớp học phần trên hệ thống trước thời hạn hoặc gửi yêu cầu ngoại lệ qua học vụ. |
-| 3 | Yêu cầu đối với người dùng khi mượn tài liệu ở thư viện? | Thư viện cung cấp mượn tài liệu... Người dùng cần mang thẻ định danh hợp lệ... | 0.815 | Có | Người dùng bắt buộc phải mang thẻ định danh hợp lệ (thẻ sinh viên/thẻ cán bộ) khi mượn tài liệu. |
-| 4 | Đăng ký học phần có bắt buộc kiểm tra học phần tiên quyết không? | Một học phần có thể yêu cầu học phần tiên quyết; sinh viên cần kiểm tra điều kiện... | 0.873 | Có | Có, sinh viên bắt buộc phải kiểm tra điều kiện học phần tiên quyết trước khi xác nhận đăng ký. |
-| 5 | Bộ phận nào tiếp nhận các yêu cầu ngoại lệ về đăng ký học phần? | ...Mọi yêu cầu ngoại lệ phải được gửi qua kênh hỗ trợ học vụ chính thức. | 0.791 | Có | Yêu cầu ngoại lệ cần gửi qua kênh hỗ trợ học vụ chính thức của phòng đào tạo/học vụ. |
+| 1 | Quy trình đăng ký học phần trực tuyến và xử lý trùng lịch học tại ĐHBK Hà Nội như thế nào? | Sinh viên đăng ký học phần trên cổng QLĐT (qldt.hust.edu.vn/students) theo đợt... | 0.864 | Có | Sinh viên thực hiện đăng ký trên cổng QLĐT theo đợt và được điều chỉnh lớp trong tuần đầu nếu trùng lịch. |
+| 2 | Hạn mức số lượng sách mượn về nhà và thời gian gia hạn trực tuyến tại Thư viện Tạ Quang Bửu? | Sinh viên đại chính quy được mượn tối đa 05 bản sách tham khảo về nhà trong 14 ngày... | 0.892 | Có | Sinh viên được mượn tối đa 5 cuốn sách trong 14 ngày, gia hạn trực tuyến thêm 7 ngày. |
+| 3 | Giờ đóng cửa Ký túc xá Bách khoa và quy định tiếp khách, ở lại qua đêm? | Cổng Ký túc xá Bách khoa mở từ 05h00 và đóng cửa lúc 23h00 hàng ngày... | 0.875 | Có | Cổng KTX đóng cửa lúc 23h00; ở lại qua đêm phải được Giám đốc KTX duyệt bằng văn bản. |
+| 4 | Thời hạn giảng viên phải hoàn thành nhập điểm thi kết thúc học phần và lưu trữ bài thi? | Giảng viên nhập điểm quá trình chậm nhất 07 ngày làm việc, điểm thi nộp trong 10 ngày... | 0.851 | Có | Giảng viên nộp điểm thi trong 10 ngày làm việc và Bộ môn lưu trữ bài thi tối thiểu 03 năm. |
+| 5 | Nghĩa vụ đeo thẻ sinh viên/cán bộ và tốc độ phương tiện di chuyển tối đa trong campus HUST? | Toàn thể cán bộ, sinh viên bắt buộc phải đeo thẻ hợp lệ... Tốc độ di chuyển tối đa 20 km/h... | 0.883 | Có | Sinh viên/cán bộ phải đeo thẻ hợp lệ khi vào campus; tốc độ lái xe tối đa 20 km/h. |
 
 **Bao nhiêu câu hỏi trả về chunk có liên quan trong top-3?** 5 / 5
 
