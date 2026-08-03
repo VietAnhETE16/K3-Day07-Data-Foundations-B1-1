@@ -64,15 +64,15 @@ Chạy `ChunkingStrategyComparator().compare()` trên các tài liệu trong b�
 ### Chiến lược của từng thành viên
 
 **Thành viên 1 — Mai Việt Anh (Trưởng nhóm)**
-- **Loại chiến lược:** `RecursiveChunker` (kích thước `chunk_size = 300`, separators = `["\n\n", "\n", ". ", " "]`) kết hợp với `search_with_filter`.
-- **Mô tả & lý do chọn cho chủ đề này:** Dữ liệu quy định đại học có cấu trúc phân tầng rõ rệt (Chương $\rightarrow$ Mục $\rightarrow$ Điều khoản). `RecursiveChunker` ưu tiên tách theo dấu ngắt đoạn `\n\n` và xuống dòng `\n`, giúp mỗi chunk mang trọn vẹn một quy định hoàn chỉnh kèm tiêu đề mục, ngăn ngừa hiện tượng cắt rời rạc thông tin.
+- **Loại chiến lược:** `RecursiveChunker` chia nhỏ theo Heading / Section Markdown (kích thước `chunk_size = 300`, separators = `["\n\n# ", "\n\n## ", "\n\n### ", "\n\n", "\n", ". ", " "]`) kết hợp với `search_with_filter`.
+- **Mô tả & lý do chọn cho chủ đề này:** Dữ liệu quy định đại học có cấu trúc phân tầng rõ rệt (Chương $\rightarrow$ Mục $\rightarrow$ Điều khoản). Chiến lược chia nhỏ theo **Heading / Section (`\n\n# `, `\n\n## `, `\n\n### `)** ưu tiên cắt ở các tiêu đề phần/mục chính, giữ trọn vẹn từng mục quy định hoàn chỉnh kèm tiêu đề mục, ngăn ngừa hiện tượng cắt rời rạc thông tin.
 - **Code snippet:**
 ```python
 from src import RecursiveChunker, EmbeddingStore
 
-# Khởi tạo RecursiveChunker với chunk_size tối ưu cho văn bản quy định
+# Khởi tạo RecursiveChunker chia nhỏ ưu tiên theo Heading / Section Markdown
 chunker = RecursiveChunker(
-    separators=["\n\n", "\n", ". ", " "],
+    separators=["\n\n# ", "\n\n## ", "\n\n### ", "\n\n", "\n", ". ", " "],
     chunk_size=300
 )
 chunks = chunker.chunk(document_content)
@@ -130,6 +130,21 @@ chunks = chunker.chunk(document_content)
 
 **Lọc bằng metadata có giúp ích không? Ở câu hỏi nào?**
 > Tiền lọc bằng metadata (`search_with_filter`) cực kỳ hiệu quả, thể hiện rõ nhất ở **Câu hỏi số 4** (Dành cho giảng viên). Việc thêm bộ lọc `metadata_filter={'audience': 'faculty'}` giúp thu hẹp phạm vi tìm kiếm chính xác 100% vào văn bản Quy chế Đào tạo dành cho cán bộ giảng dạy, loại bỏ hoàn toàn các quy định học vụ chung của sinh viên.
+
+### Phân tích Trường hợp Thất bại / Chưa tối ưu (Failure Case Analysis)
+
+> **Kịch bản kiểm thử thất bại (Failure Case Scenario):**  
+> Khi truy vấn câu hỏi: *"Thủ tục xin cấp lại thẻ bị mất và điều kiện ở lại qua đêm?"* mà **KHÔNG sử dụng Metadata Filter** và áp dụng chiến lược **`FixedSizeChunker(chunk_size=150)`**.
+
+- **Top-k Contexts nhận được:**
+  - `Rank #1` (`k3-dormitory-regulations::chunk_2`): *"Khách đến thăm sinh viên phải xuất trình giấy tờ tùy thân tại Phòng Bảo vệ..."* (Chỉ chứa thông tin tiếp khách, thiếu mất đoạn giờ đóng cửa 23h00).
+  - `Rank #2` (`k3-general-campus-rules::chunk_1`): *"Toàn thể cán bộ, giảng viên, nhân viên, sinh viên... phải đeo Thẻ cán bộ / Thẻ sinh viên hợp lệ khi vào khuôn viên..."* (Nói về nghĩa vụ đeo thẻ, không chứa quy định cấp lại thẻ hay KTX).
+- **Nguyên nhân thất bại (Root Cause):**
+  1. `FixedSizeChunker` cắt nát ngữ cảnh tiêu đề `#` và `##`, làm mất mối liên kết giữa ý "nội quy KTX" và "quy định thẻ".
+  2. Việc tìm kiếm vector đơn thuần (không lọc `metadata_filter={'audience': 'student'}`) bị nhiễu do các từ khóa "thẻ", "giấy tờ" xuất hiện rải rác ở cả văn bản an ninh lẫn văn bản KTX.
+- **Giải pháp khắc phục (Remediation):**
+  1. Chuyển sang chiến lược `RecursiveChunker(chunk_size=300)` để giữ trọn vẹn từng mục tiêu đề quy định.
+  2. Áp dụng Pre-filtering metadata: `search_with_filter(query, metadata_filter={'audience': 'student'})` giúp định vị chính xác Top-1 context chứa đủ quy định KTX và ra hạn.
 
 ---
 
